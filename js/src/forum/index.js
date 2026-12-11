@@ -1,8 +1,6 @@
 import app from 'flarum/forum/app';
 import { extend, override } from 'flarum/common/extend';
 import Button from 'flarum/common/components/Button';
-import Model from 'flarum/common/Model';
-import Post from 'flarum/common/models/Post';
 import extractText from 'flarum/common/utils/extractText';
 import watchForReplies from './watchForReplies';
 import isBlogArticle from './isBlogArticle';
@@ -28,9 +26,6 @@ app.initializers.add('ernestdefoe-tributary', () => {
    * "3 replies" toggle does not appear until the page is reloaded.
    */
   watchForReplies();
-
-  Post.prototype.tributaryParentId = Model.attribute('tributaryParentId');
-  Post.prototype.tributaryReplyCount = Model.attribute('tributaryReplyCount');
 
   /*
    * The reply action on a post. Core's own Reply quotes into the composer;
@@ -162,3 +157,5 @@ app.initializers.add('ernestdefoe-tributary', () => {
   // evening of threads does not accumulate all of them in memory.
   extend('flarum/forum/components/DiscussionPage', 'onremove', () => forgetBranches());
 });
+
+export { default as extend } from './extend';
