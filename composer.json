@@ -29,6 +29,9 @@
     },
     "extra": {
         "flarum-extension": {
+            "optional-dependencies": [
+                "ianm/gravatar"
+            ],
             "title": "Tributary",
             "category": "feature",
             "icon": {
@@ -40,7 +43,8 @@
     },
     "require-dev": {
         "flarum/phpstan": "^2.0",
-        "flarum/testing": "^2.0"
+        "flarum/testing": "^2.0",
+        "ianm/gravatar": "^2.0"
     },
     "scripts": {
         "test": [
@@ -57,5 +61,8 @@
         "analyse:phpstan": "Run static analysis"
     },
     "minimum-stability": "beta",
-    "prefer-stable": true
+    "prefer-stable": true,
+    "suggest": {
+        "ianm/gravatar": "Replies in a branch show the same Gravatar pictures as the rest of the forum."
+    }
 }

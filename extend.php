@@ -88,4 +88,8 @@ return [
 
     (new Extend\Console())
         ->command(Console\BackfillCommand::class),
+
+    (new Extend\Conditional())
+        // Members' pictures follow the Gravatar extension's settings.
+        ->whenExtensionEnabled('ianm-gravatar', fn () => [new Pictures()]),
 ];

@@ -3,6 +3,7 @@
 namespace ErnestDefoe\Tributary\Api\Controller;
 
 use ErnestDefoe\Tributary\Parentage;
+use ErnestDefoe\Tributary\Pictures;
 use Flarum\Http\RequestUtil;
 use Flarum\Post\CommentPost;
 use Flarum\Post\Post;
@@ -32,6 +33,10 @@ class BranchController implements RequestHandlerInterface
      * reader goes.
      */
     private const PER_PAGE = 50;
+
+    public function __construct(private readonly Pictures $pictures)
+    {
+    }
 
     public function handle(ServerRequestInterface $request): ResponseInterface
     {
@@ -154,7 +159,7 @@ class BranchController implements RequestHandlerInterface
                 'id' => (int) $post->user->id,
                 'username' => $post->user->username,
                 'displayName' => $post->user->display_name,
-                'avatarUrl' => $post->user->avatar_url,
+                'avatarUrl' => $this->pictures->of($post->user),
             ] : null,
 
             'canEdit' => $actor->can('edit', $post),
